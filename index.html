@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estequiometría — Ejercicios Resueltos</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #e8e6e1;
+    --ink2: #c9c7c2;
+    --ink3: #9a9890;
+    --ink4: #66645e;
+    --paper: #111110;
+    --paper2: #1a1918;
+    --paper3: #222120;
+    --accent: #e8e6e1;
+    --line: #2e2d2b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  header {
+    padding: 48px 24px 32px;
+    border-bottom: 1px solid var(--line);
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .header-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .12em;
+    color: var(--ink4);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: -.02em;
+    line-height: 1.2;
+  }
+
+  .subtitle {
+    color: var(--ink3);
+    font-size: 14px;
+    margin-top: 8px;
+  }
+
+  .nav-strip {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .nav-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    padding: 5px 10px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink3);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all .15s;
+  }
+
+  .nav-btn:hover { background: var(--paper2); color: var(--ink); }
+  .nav-btn.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+
+
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  .ejercicio {
+    display: none;
+    padding: 36px 0;
+    border-bottom: 1px solid var(--line);
+    animation: fadeIn .2s ease;
+  }
+
+  .ejercicio.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .ej-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .1em;
+    color: var(--ink4);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .ej-titulo {
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -.01em;
+    margin-bottom: 20px;
+  }
+
+  .rxn-box {
+    background: var(--paper2);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 14px 18px;
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    margin-bottom: 24px;
+    color: var(--ink2);
+    letter-spacing: .02em;
+  }
+
+  .rxn-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ink4);
+    margin-bottom: 6px;
+  }
+
+  .parte {
+    margin-bottom: 24px;
+  }
+
+  .parte-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .parte-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    background: var(--paper3);
+    border: 1px solid var(--line);
+    padding: 3px 8px;
+    border-radius: 3px;
+    color: var(--ink3);
+    flex-shrink: 0;
+  }
+
+  .parte-pregunta {
+    font-size: 14px;
+    color: var(--ink2);
+    font-weight: 400;
+  }
+
+  .seccion {
+    margin-bottom: 14px;
+  }
+
+  .sec-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ink4);
+    margin-bottom: 5px;
+  }
+
+  .sec-body {
+    font-size: 14px;
+    color: var(--ink2);
+    line-height: 1.7;
+  }
+
+  .explicacion {
+    background: var(--paper2);
+    border-left: 2px solid var(--paper3);
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--ink3);
+    line-height: 1.7;
+    border-radius: 0 4px 4px 0;
+    margin-bottom: 14px;
+  }
+
+  .formula {
+    background: #1a1918;
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12.5px;
+    line-height: 1.8;
+    letter-spacing: .02em;
+    margin-bottom: 12px;
+  }
+
+  .resultado {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--paper3);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 8px 14px;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .resultado::before {
+    content: '→';
+    color: var(--ink4);
+    font-size: 12px;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px dashed var(--line);
+    margin: 20px 0;
+  }
+
+  .nota-balanceo {
+    font-size: 13px;
+    color: var(--ink3);
+    background: var(--paper2);
+    border-radius: 4px;
+    padding: 10px 14px;
+    margin-bottom: 20px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: .01em;
+    line-height: 1.7;
+  }
+
+  .nota-balanceo .nota-label {
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ink4);
+    margin-bottom: 4px;
+  }
+
+  .empty-state {
+    padding: 60px 0;
+    text-align: center;
+    color: var(--ink4);
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-label">Química — Estequiometría</div>
+  <h1>15 ejercicios resueltos</h1>
+  <p class="subtitle">Procedimiento completo paso a paso · Selecciona un ejercicio</p>
+</header>
+
+<div class="nav-strip" id="nav"></div>
+
+<main id="main"></main>
+
+<script>
+const ejercicios = [
+  {
+    num: 1,
+    titulo: "Combustión del metano",
+    rxn: "CH₄ + 2O₂ → CO₂ + 2H₂O",
+    balanceo: "El coeficiente 2 en O₂ indica que por cada mol de metano se consumen 2 mol de O₂. Relación 1:2 clave para el cálculo.",
+    partes: [
+      {
+        letra: "a",
+        pregunta: "Gramos de O₂ necesarios para quemar 2 kg de CH₄",
+        explicacion: "Usamos el método de factores de conversión: convertimos gramos → moles dividiendo entre la masa molar, aplicamos la relación molar de la ecuación y volvemos a gramos multiplicando por la masa molar del producto buscado.",
+        datos: "• 2 kg CH₄ = 2000 g\n• M(CH₄) = 12 + 4 = 16 g/mol\n• M(O₂) = 32 g/mol\n• Relación: 1 mol CH₄ → 2 mol O₂",
+        formula: "2000 g CH₄ × (1 mol / 16 g) × (2 mol O₂ / 1 mol CH₄) × (32 g / 1 mol O₂)",
+        resultado: "8000 g de O₂"
+      },
+      {
+        letra: "b",
+        pregunta: "Gramos de CO₂ producidos",
+        explicacion: "Mismo procedimiento. La relación molar CH₄:CO₂ es 1:1, así que los moles no cambian al cruzar la ecuación. Solo multiplicamos por la masa molar del CO₂.",
+        datos: "• M(CO₂) = 12 + 32 = 44 g/mol\n• Relación: 1 mol CH₄ → 1 mol CO₂",
+        formula: "2000 g CH₄ × (1 mol / 16 g) × (1 mol CO₂ / 1 mol CH₄) × (44 g / 1 mol CO₂)",
+        resultado: "5500 g de CO₂"
+      }
+    ]
+  },
+  {
+    num: 2,
+    titulo: "Síntesis del amoniaco",
+    rxn: "3H₂(g) + N₂(g) → 2NH₃(g)",
+    balanceo: "Los coeficientes dicen: 3 mol H₂ + 1 mol N₂ → 2 mol NH₃. Esta proporción es fija sin importar la escala.",
+    partes: [
+      {
+        letra: "a",
+        pregunta: "Moles de H₂ que reaccionaron (se produjeron 60 mol NH₃)",
+        explicacion: "Partimos del producto conocido (NH₃) y usamos los coeficientes al revés para encontrar cuánto reactivo se consumió. Por cada 2 mol de NH₃ se usaron 3 mol de H₂.",
+        datos: "• 60 mol NH₃ producidos\n• Relación: 3 mol H₂ por cada 2 mol NH₃",
+        formula: "60 mol NH₃ × (3 mol H₂ / 2 mol NH₃)",
+        resultado: "90 mol H₂"
+      },
+      {
+        letra: "b",
+        pregunta: "Moles de N₂ que reaccionaron",
+        explicacion: "Igual que el apartado anterior pero con N₂. Por cada 2 mol de NH₃ producidos solo se necesitó 1 mol de N₂.",
+        datos: "• Relación: 1 mol N₂ por cada 2 mol NH₃",
+        formula: "60 mol NH₃ × (1 mol N₂ / 2 mol NH₃)",
+        resultado: "30 mol N₂"
+      }
+    ]
+  },
+  {
+    num: 3,
+    titulo: "Combustión del alcohol amílico",
+    rxn: "2C₅H₁₁OH + 15O₂ → 10CO₂ + 12H₂O",
+    balanceo: "Se balancea primero con fracciones: C₅H₁₁OH + 15/2 O₂ → 5CO₂ + 6H₂O. Se multiplica ×2 para eliminar fracciones. Verificación: C:10=10 ✓  H:24=24 ✓  O:15+2=32=20+12 ✓",
+    partes: [
+      {
+        letra: "a",
+        pregunta: "Moles de O₂ por mol de alcohol",
+        explicacion: "De la ecuación: 2 mol de alcohol consumen 15 mol de O₂. Para 1 mol de alcohol son 15/2 = 7.5 mol.",
+        datos: "• Relación: 15 mol O₂ / 2 mol alcohol",
+        formula: "1 mol alcohol × (15 mol O₂ / 2 mol alcohol)",
+        resultado: "7.5 mol O₂"
+      },
+      {
+        letra: "b",
+        pregunta: "Moles de H₂O por mol de O₂ consumido",
+        explicacion: "De la ecuación: 15 mol O₂ producen 12 mol H₂O. Dividimos para obtener la proporción por 1 mol de O₂.",
+        datos: "• Relación: 12 mol H₂O por 15 mol O₂",
+        formula: "1 mol O₂ × (12 mol H₂O / 15 mol O₂)",
+        resultado: "0.8 mol H₂O"
+      },
+      {
+        letra: "c",
+        pregunta: "Gramos de CO₂ por mol de alcohol quemado",
+        explicacion: "La ecuación indica 10 mol CO₂ por 2 mol alcohol = 5 mol CO₂ por mol de alcohol. Multiplicamos por la masa molar del CO₂.",
+        datos: "• M(CO₂) = 44 g/mol\n• Relación: 10 mol CO₂ / 2 mol alcohol",
+        formula: "1 mol alcohol × (10 mol CO₂ / 2) × 44 g/mol",
+        resultado: "220 g CO₂"
+      },
+      {
+        letra: "d",
+        pregunta: "Gramos de CO₂ por gramo de alcohol",
+        explicacion: "Dividimos los gramos de CO₂ producidos por 1 mol (220 g) entre la masa de 1 mol de alcohol (88 g). Esto da la relación másica directa.",
+        datos: "• M(C₅H₁₁OH) = 5×12 + 12×1 + 16 = 88 g/mol\n• 220 g CO₂ por mol de alcohol",
+        formula: "220 g CO₂ / 88 g alcohol",
+        resultado: "2.5 g CO₂ / g alcohol"
+      },
+      {
+        letra: "e",
+        pregunta: "Toneladas de CO₂ por tonelada de alcohol",
+        explicacion: "La relación másica es adimensional: 2.5. No importa la unidad. Si por cada gramo hay 2.5 g de CO₂, por cada tonelada hay 2.5 toneladas de CO₂.",
+        datos: "• Misma relación de masas que en (d)\n• La unidad no cambia la proporción",
+        formula: "Relación 2.5 aplica para cualquier unidad de masa",
+        resultado: "2.5 t CO₂ / t alcohol"
+      }
+    ]
+  },
+  {
+    num: 4,
+    titulo: "Reactivo limitante H₂ / O₂",
+    rxn: "2H₂ + O₂ → 2H₂O",
+    balanceo: "Relación 2:1:2. Por cada mol de O₂ se consumen 2 mol de H₂ y se producen 2 mol de H₂O.",
+    partes: [
+      {
+        letra: "—",
+        pregunta: "¿Cuánta agua se produce con 6.0 g H₂ y 16.0 g O₂?",
+        explicacion: "Con dos reactivos hay que identificar cuál se acaba primero (reactivo limitante). Calculamos moles de cada uno, verificamos cuál no alcanza para reaccionar con el otro. Ese es el limitante y determina cuánto producto se forma.",
+        datos: "• mol H₂ = 6.0 / 2 = 3 mol\n• mol O₂ = 16.0 / 32 = 0.5 mol\n• 3 mol H₂ necesitan → 1.5 mol O₂, pero solo hay 0.5 mol\n• ∴ O₂ es el reactivo limitante",
+        formula: "0.5 mol O₂ × (2 mol H₂O / 1 mol O₂) × 18 g/mol",
+        resultado: "18 g H₂O"
+      }
+    ]
+  },
+  {
+    num: 5,
+    titulo: "Generador de hidrógeno (CaH₂)",
+    rxn: "CaH₂ + 2H₂O → Ca(OH)₂ + 2H₂",
+    balanceo: "El hidruro de calcio reacciona con agua produciendo 2 mol de H₂ por mol de CaH₂. Relación clave 1:2.",
+    partes: [
+      {
+        letra: "—",
+        pregunta: "Gramos de H₂ producidos con 150 g de CaH₂",
+        explicacion: "Convertimos los gramos de CaH₂ a moles, aplicamos la relación 1:2 de la ecuación y convertimos a gramos de H₂. El agua está en exceso dentro del cartucho.",
+        datos: "• M(CaH₂) = 40 + 2 = 42 g/mol\n• M(H₂) = 2 g/mol\n• Relación: 1 mol CaH₂ → 2 mol H₂",
+        formula: "150 g × (1 mol / 42 g) × (2 mol H₂ / 1 mol CaH₂) × 2 g/mol",
+        resultado: "14.3 g H₂"
+      }
+    ]
+  },
+  {
+    num: 6,
+    titulo: "Reactivo limitante C / O₂ → CO",
+    rxn: "2C + O₂ → 2CO",
+    balanceo: "En condiciones de O₂ limitado, el carbono no se oxida completamente a CO₂ sino a CO (monóxido). Relación 2:1.",
+    partes: [
+      {
+        letra: "—",
+        pregunta: "Gramos de CO con 5.00 g C y 10.0 g O₂",
+        explicacion: "Calculamos moles de cada reactivo y verificamos el limitante: ¿cuánto O₂ necesita todo el C? Si hay suficiente O₂, el C es el limitante. Si no hay suficiente O₂, el O₂ es el limitante.",
+        datos: "• mol C = 5/12 = 0.417 mol\n• mol O₂ = 10/32 = 0.3125 mol\n• 0.417 mol C necesitan 0.208 mol O₂ → hay 0.3125, sobra O₂\n• ∴ C es el reactivo limitante",
+        formula: "0.417 mol C × (2 mol CO / 2 mol C) × 28 g/mol",
+        resultado: "11.7 g CO"
+      }
+    ]
+  },
+  {
+    num: 7,
+    titulo: "Producción de SO₂",
+    rxn: "S(s) + O₂(g) → SO₂(g)",
+    balanceo: "Reacción 1:1:1. Por cada mol de azufre se produce exactamente 1 mol de SO₂.",
+    partes: [
+      {
+        letra: "—",
+        pregunta: "Toneladas de S para producir 26×10⁶ t de SO₂",
+        explicacion: "Relación molar 1:1. El SO₂ pesa el doble que el S (64 vs 32 g/mol), entonces se necesita exactamente la mitad en masa de azufre. La relación másica S/SO₂ = 32/64 = 0.5 aplica para cualquier unidad.",
+        datos: "• M(S) = 32 g/mol\n• M(SO₂) = 32 + 16×2 = 64 g/mol\n• Relación másica: 32/64 = 0.5",
+        formula: "26×10⁶ t SO₂ × (32 / 64)",
+        resultado: "13×10⁶ t de azufre"
+      }
+    ]
+  },
+  {
+    num: 8,
+    titulo: "Producción de HCN",
+    rxn: "KCN(ac) + HCl(ac) → KCl(ac) + HCN(g)",
+    balanceo: "Todos los coeficientes son 1. La relación molar es 1:1 para todos los compuestos.",
+    partes: [
+      {
+        letra: "—",
+        pregunta: "Gramos de HCN con 40 g de KCN (HCl en exceso)",
+        explicacion: "Al estar el HCl en exceso, el KCN es el reactivo limitante. Convertimos KCN a moles, usamos relación 1:1 y multiplicamos por la masa molar del HCN.",
+        datos: "• M(KCN) = 39 + 12 + 14 = 65 g/mol\n• M(HCN) = 1 + 12 + 14 = 27 g/mol\n• Relación 1:1 molar",
+        formula: "40 g KCN × (1 mol / 65 g) × (1 mol HCN / 1 mol KCN) × 27 g/mol",
+        resultado: "16.6 g HCN"
+      }
+    ]
+  },
+  {
+    num: 9,
+    titulo: "Producción de yodo (I₂)",
+    rxn: "2NaIO₃ + 5NaHSO₃ → 2NaHSO₄ + Na₂SO₄ + H₂O + I₂",
+    balanceo: "Relaciones clave: 2 mol NaIO₃ → 1 mol I₂  |  5 mol NaHSO₃ → 1 mol I₂",
+    partes: [
+      {
+        letra: "a",
+        pregunta: "Masa de NaIO₃ por kg de I₂ producido",
+        explicacion: "Partimos de 1000 g de I₂, convertimos a moles, usamos la relación 2:1 (2 mol NaIO₃ por 1 mol I₂) y obtenemos gramos de NaIO₃.",
+        dados: "• M(NaIO₃) = 23+127+48 = 197 g/mol\n• M(I₂) = 127×2 = 254 g/mol\n• Relación: 2 mol NaIO₃ → 1 mol I₂",
+        formula: "1000 g I₂ × (1 mol/254 g) × (2 mol NaIO₃/1 mol I₂) × 197 g/mol",
+        resultado: "≈ 1551 g (1.55 kg) NaIO₃"
+      },
+      {
+        letra: "b",
+        pregunta: "Masa de NaHSO₃ por kg de I₂",
+        explicacion: "Mismo procedimiento pero con la relación 5:1 (5 mol NaHSO₃ por 1 mol I₂).",
+        datos: "• M(NaHSO₃) = 23+1+32+48 = 104 g/mol\n• Relación: 5 mol NaHSO₃ → 1 mol I₂",
+        formula: "1000 g I₂ × (1 mol/254 g) × (5 mol NaHSO₃/1 mol I₂) × 104 g/mol",
+        resultado: "≈ 2047 g (2.05 kg) NaHSO₃"
+      }
+    ]
+  },
+  {
+    num: 10,
+    titulo: "Fermentación — glucosa → etanol",
+    rxn: "C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂",
+    balanceo: "1 mol de glucosa produce 2 mol de etanol y 2 mol de CO₂. Relación 1:2.",
+    partes: [
+      {
+        letra: "—",
+        pregunta: "Máxima cantidad de etanol (g y L) con 250 g de glucosa",
+        explicacion: "Primero calculamos gramos de etanol con estequiometría. Luego usamos la densidad para pasar a volumen: V = masa / densidad.",
+        datos: "• M(glucosa) = 6×12 + 12 + 6×16 = 180 g/mol\n• M(etanol) = 2×12 + 6 + 16 = 46 g/mol\n• Relación: 1 mol glucosa → 2 mol etanol\n• Densidad etanol = 0.789 g/mL",
+        formula: "250 g × (1 mol/180 g) × (2 mol etanol/1 mol) × 46 g/mol = 127.8 g\n127.8 g ÷ 0.789 g/mL = 161.9 mL",
+        resultado: "127.8 g  →  0.162 L de etanol"
+      }
+    ]
+  },
+  {
+    num: 11,
+    titulo: "Combustión del nonano (C₉H₂₀)",
+    rxn: "C₉H₂₀ + 14O₂ → 9CO₂ + 10H₂O",
+    balanceo: "Balanceo: C→9CO₂ ✓  H→10H₂O ✓  O: 9×2+10=28 átomos → 14O₂ ✓",
+    partes: [
+      {
+        letra: "a",
+        pregunta: "Ecuación balanceada de la combustión (ya resuelta arriba)",
+        explicacion: "Para balancear una combustión: primero balanceas C con CO₂, luego H con H₂O, y al final cuentas los O totales en productos para determinar cuántas O₂ se necesitan.",
+        datos: "• C₉H₂₀ tiene 9 carbonos → 9CO₂\n• 20 hidrógenos → 10H₂O\n• O en productos: 9×2 + 10 = 28 → 14O₂",
+        formula: "C₉H₂₀ + 14O₂ → 9CO₂ + 10H₂O",
+        resultado: "Ecuación balanceada ✓"
+      },
+      {
+        letra: "b",
+        pregunta: "Gramos de O₂ para quemar 500 g de nonano",
+        explicacion: "Aplicamos la cadena completa: gramos → moles (÷M.M.) → moles O₂ (×relación) → gramos O₂ (×M.M.).",
+        datos: "• M(C₉H₂₀) = 9×12 + 20 = 128 g/mol\n• M(O₂) = 32 g/mol\n• Relación: 1 mol nonano → 14 mol O₂",
+        formula: "500 g × (1 mol/128 g) × (14 mol O₂/1 mol) × 32 g/mol",
+        resultado: "1750 g O₂"
+      }
+    ]
+  },
+  {
+    num: 12,
+    titulo: "Combustión del etano — volumen a C.N.",
+    rxn: "2C₂H₆ + 7O₂ → 4CO₂ + 6H₂O",
+    balanceo: "C: 2×2=4 ✓  H: 2×6=12=6×2 ✓  O: 7×2=14=4×2+6 ✓",
+    partes: [
+      {
+        letra: "—",
+        pregunta: "Gramos de etano que ardieron si se producen 2000 L de CO₂ a C.N.",
+        explicacion: "A Condiciones Normales (0°C, 1 atm) 1 mol de gas ocupa 22.4 L. Esto nos permite convertir volumen a moles directamente. Luego aplicamos la relación molar inversa (de CO₂ hacia C₂H₆).",
+        datos: "• A C.N.: 1 mol gas = 22.4 L\n• mol CO₂ = 2000 / 22.4 = 89.3 mol\n• M(C₂H₆) = 2×12 + 6 = 30 g/mol\n• Relación: 4 mol CO₂ → 2 mol C₂H₆",
+        formula: "89.3 mol CO₂ × (2 mol C₂H₆ / 4 mol CO₂) × 30 g/mol",
+        resultado: "1339 g de C₂H₆"
+      }
+    ]
+  },
+  {
+    num: 13,
+    titulo: "O₂ necesario para quemar etano",
+    rxn: "2C₂H₆ + 7O₂ → 4CO₂ + 6H₂O",
+    balanceo: "Misma ecuación que el ejercicio 12. Relación clave: 2 mol C₂H₆ → 7 mol O₂.",
+    partes: [
+      {
+        letra: "—",
+        pregunta: "Gramos de O₂ para quemar 72 g de C₂H₆",
+        explicacion: "Convertimos etano a moles, aplicamos la relación 2:7 de la ecuación y convertimos a gramos de O₂.",
+        datos: "• M(C₂H₆) = 30 g/mol\n• M(O₂) = 32 g/mol\n• Relación: 2 mol C₂H₆ → 7 mol O₂",
+        formula: "72 g × (1 mol/30 g) × (7 mol O₂/2 mol C₂H₆) × 32 g/mol",
+        resultado: "268.8 g O₂"
+      }
+    ]
+  },
+  {
+    num: 14,
+    titulo: "Reactivo limitante N₂ / H₂ → NH₃",
+    rxn: "N₂ + 3H₂ → 2NH₃",
+    balanceo: "Por cada mol de N₂ se necesitan 3 mol de H₂ y se producen 2 mol de NH₃.",
+    partes: [
+      {
+        letra: "a",
+        pregunta: "Reactivo limitante y gramos en exceso (100 g N₂ y 100 g H₂)",
+        explicacion: "Calculamos moles de cada uno. Tomamos el N₂ y preguntamos: ¿cuánto H₂ necesita? 3.57 mol N₂ × 3 = 10.71 mol H₂. Hay 50 mol H₂ disponibles, sobra. El N₂ se acaba primero → es el limitante. El exceso de H₂ es lo que queda sin reaccionar.",
+        datos: "• mol N₂ = 100/28 = 3.57 mol\n• mol H₂ = 100/2 = 50 mol\n• H₂ necesario = 3.57×3 = 10.71 mol → hay 50, sobra mucho\n• ∴ N₂ es el reactivo limitante",
+        formula: "H₂ consumido = 10.71 mol × 2 g/mol = 21.4 g\nH₂ en exceso = 100 g − 21.4 g",
+        resultado: "78.6 g H₂ en exceso"
+      },
+      {
+        letra: "b",
+        pregunta: "Volumen de NH₃ producido a 720 mmHg y 22°C",
+        explicacion: "Usamos la ley del gas ideal PV = nRT. Despejamos V = nRT/P. Importante: convertir presión a atm (÷760) y temperatura a Kelvin (+273).",
+        datos: "• mol NH₃ = 3.57 × 2 = 7.14 mol\n• P = 720/760 = 0.947 atm\n• T = 22 + 273 = 295 K\n• R = 0.0821 L·atm/mol·K",
+        formula: "V = nRT/P = (7.14 × 0.0821 × 295) / 0.947",
+        resultado: "182.8 L de NH₃"
+      }
+    ]
+  },
+  {
+    num: 15,
+    titulo: "Producción de CaC₂",
+    rxn: "CaO(s) + 3C(s) → CaC₂(s) + CO₂(g)",
+    balanceo: "Por cada mol de CaO se necesitan 3 mol de C y se produce 1 mol de CaC₂.",
+    partes: [
+      {
+        letra: "—",
+        pregunta: "Gramos de CaC₂ con 11.50 g de cada reactivo",
+        explicacion: "Hay dos reactivos → buscamos el limitante. Calculamos moles de CaO y C. Vemos cuánto C necesita todo el CaO: 0.205 × 3 = 0.615 mol C. Hay 0.958 mol C disponibles, sobra. El CaO se acaba primero → es el limitante.",
+        datos: "• mol CaO = 11.50/56 = 0.205 mol\n• mol C = 11.50/12 = 0.958 mol\n• C necesario = 0.205×3 = 0.615 mol → hay 0.958, sobra\n• ∴ CaO es el reactivo limitante\n• M(CaC₂) = 40+24 = 64 g/mol",
+        formula: "0.205 mol CaO × (1 mol CaC₂ / 1 mol CaO) × 64 g/mol",
+        resultado: "13.1 g CaC₂"
+      }
+    ]
+  }
+];
+
+function buildNav() {
+  const nav = document.getElementById('nav');
+  ejercicios.forEach((e, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'nav-btn' + (i === 0 ? ' active' : '');
+    btn.textContent = e.num;
+    btn.onclick = () => {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.ejercicio').forEach(el => el.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('ej-' + e.num).classList.add('active');
+    };
+    nav.appendChild(btn);
+  });
+}
+
+function buildCards() {
+  const main = document.getElementById('main');
+  ejercicios.forEach((e, i) => {
+    const div = document.createElement('div');
+    div.className = 'ejercicio' + (i === 0 ? ' active' : '');
+    div.id = 'ej-' + e.num;
+
+    let html = `
+      <div class="ej-num">Ejercicio ${e.num}</div>
+      <div class="ej-titulo">${e.titulo}</div>
+      <div class="rxn-label">Reacción balanceada</div>
+      <div class="rxn-box">${e.rxn}</div>
+      <div class="nota-balanceo">
+        <div class="nota-label">Por qué se balancea así</div>
+        ${e.balanceo}
+      </div>
+    `;
+
+    e.partes.forEach((p, pi) => {
+      if (pi > 0) html += '<hr class="divider">';
+      html += `<div class="parte">`;
+      html += `<div class="parte-header">`;
+      if (p.letra !== '—') html += `<span class="parte-tag">Parte ${p.letra}</span>`;
+      html += `<span class="parte-pregunta">${p.pregunta}</span></div>`;
+
+      html += `<div class="explicacion">${p.explicacion}</div>`;
+
+      const datosKey = p.datos || p.dados;
+      if (datosKey) {
+        html += `<div class="seccion"><div class="sec-label">Datos</div><div class="sec-body">${datosKey.replace(/\n/g, '<br>')}</div></div>`;
+      }
+
+      html += `<div class="seccion"><div class="sec-label">Cálculo</div><div class="formula">${p.formula.replace(/\n/g, '<br>')}</div></div>`;
+      html += `<div class="seccion"><div class="sec-label">Resultado</div><span class="resultado">${p.resultado}</span></div>`;
+      html += `</div>`;
+    });
+
+    div.innerHTML = html;
+    main.appendChild(div);
+  });
+}
+
+buildNav();
+buildCards();
+</script>
+</body>
+</html>
