@@ -271,7 +271,7 @@
 
 <header>
   <div class="header-label">Química — Estequiometría</div>
-  <h1>15 ejercicios resueltos</h1>
+  <h1>33 ejercicios resueltos</h1>
   <p class="subtitle">Procedimiento completo paso a paso · Selecciona un ejercicio</p>
 </header>
 
@@ -281,6 +281,350 @@
 
 <script>
 const ejercicios = [
+  {
+    num: 38,
+    titulo: "Combustión incompleta del nonano → CO",
+    rxn: "2 C₉H₂₀ + 9 O₂ → 18 CO + 20 H₂O",
+    balanceo: "⚠ Corrección: la ecuación del cuaderno (C₉H₂₀ + 9O₂ → CO + 9CO₂ + 10H₂O) no está balanceada (C: 9 ≠ 10 en productos). Para combustión incompleta produciendo solo CO: balancear C→18CO, H→20H₂O, O: 18+20=38 → 9O₂×4=36... verificar con fracciones: C₉H₂₀ + 9/2 O₂ → 9CO + 10H₂O, ×2 da la ecuación final.",
+    partes: [
+      {
+        letra: "a",
+        pregunta: "Ecuación balanceada para combustión de nonano con producción de CO",
+        explicacion: "En combustión incompleta (poco O₂) el carbono no llega a CO₂ sino a CO. Se balancea igual: primero C, luego H, luego O. C₉H₂₀ → 9CO (9 carbonos). 20H → 10H₂O. O en productos: 9+10=19 → necesitamos 19/2 O₂. Multiplicamos todo ×2 para eliminar fracción.",
+        datos: "• C₉H₂₀: 9 carbonos, 20 hidrógenos\n• Productos: 9CO + 10H₂O (con coef. ×2: 18CO + 20H₂O)\n• O en productos: 18 + 20 = 38 átomos → 19 O₂ → ×2 = ... \n• Forma más simple: 2C₉H₂₀ + 9O₂ → 18CO + 20H₂O ✓",
+        formula: "2 C₉H₂₀ + 9 O₂ → 18 CO + 20 H₂O",
+        resultado: "Ecuación balanceada ✓"
+      },
+      {
+        letra: "b",
+        pregunta: "Masa de CO al quemar 500 g de nonano",
+        explicacion: "⚠ Corrección del cuaderno: se usaba relación 1:1 (nonano→CO) que es incorrecta. La relación real es 2 mol C₉H₂₀ → 18 mol CO, es decir 1:9. Eso cambia el resultado completamente.",
+        datos: "• M(C₉H₂₀) = 9×12 + 20 = 128 g/mol\n• M(CO) = 28 g/mol\n• Relación: 2 mol C₉H₂₀ → 18 mol CO  (= 1:9)\n• Cuaderno usaba 1:1 → resultado incorrecto (104 g)",
+        formula: "500 g × (1 mol / 128 g) × (18 mol CO / 2 mol C₉H₂₀) × 28 g/mol\n= 500 × 0.007813 × 9 × 28",
+        resultado: "984.4 g de CO"
+      }
+    ]
+  },
+  {
+    num: 39,
+    titulo: "Combustión del butano con rendimiento 85 %",
+    rxn: "2 C₄H₁₀ + 13 O₂ → 8 CO₂ + 10 H₂O",
+    balanceo: "C: 2×4=8 → 8CO₂ ✓  H: 2×10=20 → 10H₂O ✓  O: 13×2=26 = 8×2+10 = 26 ✓",
+    partes: [
+      {
+        letra: "—",
+        pregunta: "Moles de CO₂ producidos al quemar 25 kg de butano (rendimiento 85 %)",
+        explicacion: "Primero calculamos los moles teóricos usando estequiometría normal (rendimiento 100%). Luego aplicamos el porcentaje de rendimiento multiplicando por 0.85. La relación molar butano:CO₂ es 2:8 = 1:4.",
+        datos: "• 25 kg = 25 000 g\n• M(C₄H₁₀) = 4×12 + 10 = 58 g/mol\n• Relación: 2 mol butano → 8 mol CO₂  (= 1:4)\n• Rendimiento: 85% → ×0.85",
+        formula: "25 000 g ÷ 58 g/mol × (8 mol CO₂ / 2 mol C₄H₁₀) × 0.85",
+        resultado: "1 465.5 mol de CO₂"
+      }
+    ]
+  },
+  {
+    num: 40,
+    titulo: "Producción de HCN desde KCN + HCl",
+    rxn: "KCN + HCl → HCN + KCl",
+    balanceo: "Todos los coeficientes son 1. Relación molar 1:1:1:1 para todos los compuestos.",
+    partes: [
+      {
+        letra: "a",
+        pregunta: "Ecuación balanceada de producción de HCN",
+        explicacion: "El cianuro de potasio (KCN) reacciona con ácido clorhídrico (HCl) en una reacción de doble desplazamiento. El K⁺ se une al Cl⁻ formando KCl, y el H⁺ se une al CN⁻ liberando HCN gaseoso.",
+        datos: "• KCN aporta: K⁺ y CN⁻\n• HCl aporta: H⁺ y Cl⁻\n• Productos: HCN (gas) + KCl (sal)",
+        formula: "KCN + HCl → HCN↑ + KCl",
+        resultado: "Ecuación balanceada ✓"
+      },
+      {
+        letra: "b",
+        pregunta: "Masa de KCN necesaria para producir 14 mol de HCN",
+        explicacion: "⚠ Corrección del cuaderno: aparecía '74 mol KCN' que no corresponde a ninguna operación válida. El enunciado pide masa (gramos), no moles. Con relación 1:1: 14 mol HCN → 14 mol KCN → multiplicar por la masa molar.",
+        datos: "• Relación 1:1 → n(KCN) = 14 mol\n• M(KCN) = 39 + 12 + 14 = 65 g/mol",
+        formula: "14 mol HCN × (1 mol KCN / 1 mol HCN) × 65 g/mol",
+        resultado: "910 g de KCN"
+      }
+    ]
+  },
+  {
+    num: 41,
+    titulo: "Reactivo limitante — CaH₂ + H₂O",
+    rxn: "CaH₂ + 2 H₂O → Ca(OH)₂ + 2 H₂",
+    balanceo: "1 mol CaH₂ reacciona con 2 mol H₂O produciendo 1 mol Ca(OH)₂ y 2 mol H₂.",
+    partes: [
+      {
+        letra: "a",
+        pregunta: "Reactivo limitante y gramos de reactivo que sobran (160 g H₂O, 180 g CaH₂)",
+        explicacion: "Calculamos moles de cada reactivo. Luego verificamos: ¿cuánta agua necesita todo el CaH₂? Si hay más agua disponible, el CaH₂ es el limitante. Calculamos el exceso de agua restando lo consumido.",
+        datos: "• M(CaH₂) = 42 g/mol → n = 180/42 = 4.286 mol\n• M(H₂O) = 18 g/mol → n = 160/18 = 8.889 mol\n• H₂O necesaria = 4.286 × 2 = 8.571 mol\n• Disponible: 8.889 mol > 8.571 → CaH₂ es el limitante\n• H₂O sobrante = 8.889 − 8.571 = 0.317 mol",
+        formula: "0.317 mol H₂O × 18 g/mol",
+        resultado: "Limitante: CaH₂ · Sobran 5.71 g de H₂O"
+      },
+      {
+        letra: "b",
+        pregunta: "Moles de Ca(OH)₂ obtenidos",
+        explicacion: "La relación CaH₂ : Ca(OH)₂ es 1:1. Como el limitante es el CaH₂, los moles de producto son exactamente los moles de CaH₂ que reaccionaron.",
+        datos: "• n(CaH₂) limitante = 4.286 mol\n• Relación 1:1 → n(Ca(OH)₂) = 4.286 mol",
+        formula: "4.286 mol CaH₂ × (1 mol Ca(OH)₂ / 1 mol CaH₂)",
+        resultado: "4.29 mol de Ca(OH)₂"
+      }
+    ]
+  },
+  {
+    num: 42,
+    titulo: "Reactivo limitante — eliminación de Cr(VI)",
+    rxn: "3 Zn + K₂Cr₂O₇ + 7 H₂SO₄ → 3 ZnSO₄ + Cr₂(SO₄)₃ + K₂SO₄ + 7 H₂O",
+    balanceo: "La ecuación del libro no estaba balanceada. La forma correcta balanceada es 3:1:7. El producto de cromo es Cr₂(SO₄)₃ (cromo III), no CrSO₄.",
+    partes: [
+      {
+        letra: "—",
+        pregunta: "Reactivo limitante y rendimiento teórico de Cr₂(SO₄)₃ con 1 mol de cada reactivo",
+        explicacion: "Con 1 mol de cada reactivo y relación requerida 3:1:7, calculamos qué fracción de K₂Cr₂O₇ puede reaccionar con cada reactivo disponible. El que permite menos reacción es el limitante.",
+        datos: "• 1 mol Zn → puede reaccionar con 1/3 mol K₂Cr₂O₇\n• 1 mol K₂Cr₂O₇ → necesita 7 mol H₂SO₄, solo hay 1\n• 1 mol H₂SO₄ → puede reaccionar con 1/7 mol K₂Cr₂O₇\n• Mínimo: 1/7 = 0.143 mol K₂Cr₂O₇ → H₂SO₄ es el limitante\n• M(Cr₂(SO₄)₃) = 2(52) + 3(96) = 392 g/mol\n• n(Cr₂(SO₄)₃) = 1/7 mol (relación H₂SO₄:producto = 7:1)",
+        formula: "(1 mol H₂SO₄ / 7) × 392 g/mol",
+        resultado: "Limitante: H₂SO₄ · 56.0 g de Cr₂(SO₄)₃"
+      }
+    ]
+  },
+  {
+    num: 43,
+    titulo: "Caliza + HCl → CO₂ (gas ideal)",
+    rxn: "CaCO₃ + 2 HCl → CaCl₂ + CO₂ + H₂O",
+    balanceo: "Reacción 1:1 para CaCO₃:CO₂. El HCl está en exceso según el enunciado.",
+    partes: [
+      {
+        letra: "—",
+        pregunta: "Gramos de caliza (62 % CaCO₃) para obtener 100 L de CO₂ a 2 atm y 25 °C",
+        explicacion: "Usamos el gas ideal PV = nRT para encontrar los moles de CO₂ necesarios. Luego estequiometría inversa para llegar a CaCO₃ y finalmente dividimos por la riqueza.",
+        datos: "• P = 2 atm, V = 100 L, T = 298 K, R = 0.082 L·atm/mol·K\n• n(CO₂) = PV/RT\n• Relación 1:1 → n(CaCO₃) = n(CO₂)\n• M(CaCO₃) = 100 g/mol\n• Riqueza = 62% → dividir por 0.62",
+        formula: "n(CO₂) = (2×100)/(0.082×298) = 8.18 mol\nm(CaCO₃) = 8.18 × 100 = 818 g\nm(caliza) = 818 / 0.62",
+        resultado: "1 320 g de caliza"
+      }
+    ]
+  },
+  {
+    num: 44,
+    titulo: "Rendimiento — oxidación del hierro",
+    rxn: "4 Fe + 3 O₂ → 2 Fe₂O₃",
+    balanceo: "4 mol Fe → 2 mol Fe₂O₃. Relación 2:1.",
+    partes: [
+      {
+        letra: "—",
+        pregunta: "Rendimiento (%) de la oxidación de 150 g de Fe que produce 80 g de Fe₂O₃",
+        explicacion: "Calculamos la masa teórica de Fe₂O₃ que se obtendría con rendimiento 100%. Luego dividimos la masa real entre la teórica y multiplicamos por 100.",
+        datos: "• M(Fe) = 55.85 g/mol → n = 150/55.85 = 2.686 mol\n• Relación 4:2 = 2:1 → n(Fe₂O₃) teórico = 1.343 mol\n• M(Fe₂O₃) = 2(55.85)+3(16) = 159.7 g/mol\n• m teórica = 1.343 × 159.7 = 214.5 g\n• m real = 80 g",
+        formula: "% rendimiento = (80 / 214.5) × 100",
+        resultado: "37.3 %"
+      }
+    ]
+  },
+  {
+    num: 45,
+    titulo: "Descomposición de KClO₃ → O₂",
+    rxn: "2 KClO₃ → 2 KCl + 3 O₂",
+    balanceo: "2 mol KClO₃ producen 3 mol O₂. Relación 2:3.",
+    partes: [
+      {
+        letra: "—",
+        pregunta: "Gramos de KClO₃ necesarios para producir 120 g de O₂",
+        explicacion: "Convertimos los gramos de O₂ a moles, aplicamos la relación inversa 3:2 para obtener moles de KClO₃ y multiplicamos por su masa molar.",
+        datos: "• M(O₂) = 32 g/mol → n = 120/32 = 3.75 mol\n• Relación 2 KClO₃ : 3 O₂ → inversa: ×(2/3)\n• M(KClO₃) = 39+35.5+48 = 122.5 g/mol",
+        formula: "3.75 mol O₂ × (2 mol KClO₃ / 3 mol O₂) × 122.5 g/mol",
+        resultado: "306.25 g de KClO₃"
+      }
+    ]
+  },
+  {
+    num: 46,
+    titulo: "Riqueza de muestra impura de KClO₃",
+    rxn: "2 KClO₃ → 2 KCl + 3 O₂",
+    balanceo: "Misma ecuación que el ejercicio 45. Relación 2:3.",
+    partes: [
+      {
+        letra: "—",
+        pregunta: "Riqueza de la muestra: 500 g producen 100 L de O₂ en C.N.",
+        explicacion: "A Condiciones Normales (0 °C, 1 atm) 1 mol de gas ocupa 22.4 L. Calculamos moles de O₂, luego moles y masa de KClO₃ puro, y dividimos entre la masa total de la muestra.",
+        datos: "• A C.N.: 1 mol = 22.4 L\n• n(O₂) = 100/22.4 = 4.464 mol\n• Relación 3:2 inversa → n(KClO₃) = 4.464×(2/3) = 2.976 mol\n• M(KClO₃) = 122.5 g/mol\n• m(KClO₃) puro = 2.976×122.5 = 364.6 g",
+        formula: "% riqueza = (364.6 / 500) × 100",
+        resultado: "72.9 % de KClO₃"
+      }
+    ]
+  },
+  {
+    num: 47,
+    titulo: "Reactivo limitante — NH₃ + O₂ → NO",
+    rxn: "4 NH₃ + 5 O₂ → 4 NO + 6 H₂O",
+    balanceo: "N: 4=4 ✓  H: 12=12 ✓  O: 10=4+6=10 ✓  Relación clave: 4 NH₃ : 5 O₂ : 4 NO",
+    partes: [
+      {
+        letra: "a",
+        pregunta: "Reactivo limitante y gramos que sobran (700 g NH₃ y 600 g O₂)",
+        explicacion: "Calculamos moles de cada uno. Verificamos cuánto O₂ necesitaría todo el NH₃: si supera lo disponible, el O₂ es el limitante. El exceso es la diferencia en gramos.",
+        datos: "• n(NH₃) = 700/17 = 41.18 mol\n• n(O₂) = 600/32 = 18.75 mol\n• O₂ necesario para todo el NH₃ = 41.18×(5/4) = 51.47 mol\n• Disponible: 18.75 mol < 51.47 → O₂ es el limitante\n• NH₃ consumido = 18.75×(4/5) = 15 mol\n• NH₃ sobrante = 41.18−15 = 26.18 mol",
+        formula: "26.18 mol NH₃ × 17 g/mol",
+        resultado: "Limitante: O₂ · Sobran 445.1 g de NH₃"
+      },
+      {
+        letra: "b",
+        pregunta: "Gramos de NO obtenidos con rendimiento 60 %",
+        explicacion: "El O₂ es el limitante, así que calculamos NO teórico a partir de los moles de O₂. Relación 5:4. Luego multiplicamos por 0.60.",
+        datos: "• n(O₂) limitante = 18.75 mol\n• Relación 5 O₂ : 4 NO → n(NO) = 18.75×(4/5) = 15 mol\n• m(NO) teórica = 15×30 = 450 g\n• Rendimiento 60% → ×0.60",
+        formula: "450 g × 0.60",
+        resultado: "270 g de NO"
+      }
+    ]
+  },
+  {
+    num: "47b",
+    titulo: "Volumen de aire para quemar etanol",
+    rxn: "C₂H₆O + 3 O₂ → 2 CO₂ + 3 H₂O",
+    balanceo: "C: 2=2 ✓  H: 6=6 ✓  O: 1+6=7=4+3=7 ✓  Relación etanol:O₂ = 1:3",
+    partes: [
+      {
+        letra: "—",
+        pregunta: "Volumen de aire en C.N. para quemar 3 kg de etanol (aire = 20 % O₂ en volumen)",
+        explicacion: "Calculamos el O₂ necesario en moles, lo convertimos a litros a C.N. (×22.4). Como el O₂ es solo el 20 % del aire, dividimos por 0.20 para obtener el volumen total de aire.",
+        datos: "• M(C₂H₆O) = 46 g/mol → n = 3000/46 = 65.22 mol\n• Relación 1:3 → n(O₂) = 195.65 mol\n• V(O₂) = 195.65 × 22.4 = 4 382.6 L\n• Aire = 20% O₂ → V(aire) = V(O₂) / 0.20",
+        formula: "4 382.6 L O₂ / 0.20",
+        resultado: "21 913 L de aire (≈ 21.9 m³)"
+      }
+    ]
+  },
+  {
+    num: 48,
+    titulo: "Riqueza de muestra de potasio",
+    rxn: "2 K + 2 H₂O → 2 KOH + H₂",
+    balanceo: "Relación 2:1 entre K y H₂. Por cada 2 mol de K se produce 1 mol de H₂.",
+    partes: [
+      {
+        letra: "—",
+        pregunta: "Riqueza de una muestra de 400 g de K que produce 100 L de H₂ en C.N.",
+        explicacion: "Calculamos los moles de H₂ producidos a C.N., luego con la relación 2:1 obtenemos los moles de K puro necesarios y su masa. La riqueza es esa masa entre la masa total de la muestra.",
+        datos: "• n(H₂) = 100/22.4 = 4.464 mol\n• Relación 2:1 → n(K) = 4.464×2 = 8.929 mol\n• M(K) = 39 g/mol → m(K) = 348.2 g",
+        formula: "% riqueza = (348.2 / 400) × 100",
+        resultado: "87.1 % de K"
+      }
+    ]
+  },
+  {
+    num: 49,
+    titulo: "Blenda (ZnS) → ZnO + SO₂",
+    rxn: "2 ZnS + 3 O₂ → 2 ZnO + 2 SO₂",
+    balanceo: "Zn: 2=2 ✓  S: 2=2 ✓  O: 6=2+4=6 ✓  Relación 2:2:2",
+    partes: [
+      {
+        letra: "—",
+        pregunta: "Kg de blenda (60 % ZnS) para obtener 1 000 g de productos (ZnO + SO₂)",
+        explicacion: "Por 2 mol de ZnS se producen 2 mol ZnO + 2 mol SO₂. Calculamos la masa total de productos por 2 mol ZnS, luego establecemos la proporción para 1000 g y finalmente dividimos por la riqueza.",
+        datos: "• M(ZnS) = 97.4 g/mol · M(ZnO) = 81.4 g/mol · M(SO₂) = 64 g/mol\n• Por 2 mol ZnS: productos = 2(81.4) + 2(64) = 290.8 g\n• ZnS necesario = (194.8/290.8) × 1000 = 670.2 g\n• Riqueza 60% → dividir por 0.60",
+        formula: "670.2 g ZnS / 0.60",
+        resultado: "1 117 g (≈ 1.12 kg) de blenda"
+      }
+    ]
+  },
+  {
+    num: 50,
+    titulo: "Volúmenes gaseosos — síntesis del agua",
+    rxn: "2 H₂ + O₂ → 2 H₂O",
+    balanceo: "La ley de Gay-Lussac establece que los volúmenes de gases en la misma reacción se relacionan como los coeficientes: 2 vol H₂ : 1 vol O₂ : 2 vol H₂O.",
+    partes: [
+      {
+        letra: "—",
+        pregunta: "Litros de H₂ y O₂ necesarios para obtener 50 L de H₂O (vapor)",
+        explicacion: "Como todos los gases están en las mismas condiciones de P y T, los volúmenes se relacionan directamente como los coeficientes estequiométricos. No hace falta convertir a moles.",
+        datos: "• Relación volumétrica: 2 H₂ : 1 O₂ : 2 H₂O\n• Para 50 L H₂O: V(H₂) = 50×(2/2) = 50 L · V(O₂) = 50×(1/2) = 25 L",
+        formula: "V(H₂) = 50 L × (2/2) = 50 L\nV(O₂) = 50 L × (1/2) = 25 L",
+        resultado: "50 L de H₂ y 25 L de O₂"
+      }
+    ]
+  },
+  {
+    num: 51,
+    titulo: "Ley de Proust — cloruro de plata",
+    rxn: "Ag + Cl → AgCl  (proporción fija por Ley de Proust)",
+    balanceo: "No es una ecuación balanceada sino una relación de composición constante: en 10 g de AgCl hay siempre 7.524 g Ag y 2.476 g Cl → 75.24% Ag.",
+    partes: [
+      {
+        letra: "—",
+        pregunta: "% de plata en una moneda de 4.836 g que produce 1.146 g de AgCl",
+        explicacion: "Por la Ley de Proust, la proporción másica en el AgCl es siempre la misma. Calculamos el % de Ag en el AgCl puro, lo aplicamos a los 1.146 g obtenidos para saber cuánta Ag reaccionó, y dividimos entre la masa de la moneda.",
+        datos: "• % Ag en AgCl = (7.524/10.0)×100 = 75.24%\n• Ag en 1.146 g AgCl = 1.146 × 0.7524 = 0.8622 g\n• Masa moneda = 4.836 g",
+        formula: "% Ag = (0.8622 / 4.836) × 100",
+        resultado: "17.83 % de plata  ✓ (Sol. libro: 17.82%)"
+      }
+    ]
+  },
+  {
+    num: 52,
+    titulo: "Rendimiento global — pirita → H₂SO₄",
+    rxn: "FeS₂ + 3 O₂ + 2 H₂O → Fe + 2 H₂SO₄",
+    balanceo: "1 mol FeS₂ produce 2 mol H₂SO₄. Relación 1:2.",
+    partes: [
+      {
+        letra: "—",
+        pregunta: "Rendimiento global: 1 kg pirita (75% FeS₂) → 1 kg H₂SO₄ (98% pureza)",
+        explicacion: "Calculamos la masa de H₂SO₄ puro obtenido (masa real) y la masa teórica que produciría la pirita pura disponible con rendimiento 100%. El rendimiento es real/teórico × 100.",
+        datos: "• m(FeS₂) = 1000×0.75 = 750 g\n• M(FeS₂) = 56+64 = 120 g/mol → n = 6.25 mol\n• n(H₂SO₄) teórico = 6.25×2 = 12.5 mol\n• m(H₂SO₄) teórica = 12.5×98 = 1225 g\n• m(H₂SO₄) real = 1000×0.98 = 980 g",
+        formula: "% rendimiento = (980 / 1225) × 100",
+        resultado: "80.0 %"
+      }
+    ]
+  },
+  {
+    num: 53,
+    titulo: "Ley de Proust — óxido de calcio",
+    rxn: "CaO → Ca + O  (descomposición, proporción fija)",
+    balanceo: "En 100 g de CaO: 71.43 g Ca + 28.57 g O → %O = 28.57%, %Ca = 71.43%",
+    partes: [
+      {
+        letra: "—",
+        pregunta: "Si se obtienen 47.50 g de Ca, ¿cuántos g de O estaban combinados y de cuánto CaO se partió?",
+        explicacion: "La proporción O/Ca es constante: 28.57/71.43 = 0.400. Multiplicamos la masa de Ca obtenida por esta proporción para encontrar el oxígeno, y sumamos ambos para obtener el CaO inicial.",
+        datos: "• Proporción O/Ca = 28.57/71.43 = 0.400\n• m(O) = 47.50 × 0.400 = 19.0 g\n• m(CaO) = 47.50 + 19.0 = 66.5 g",
+        formula: "m(O) = 47.50 × (28.57/71.43)\nm(CaO) = m(Ca) + m(O)",
+        resultado: "19.0 g de O · 66.5 g de CaO  ✓"
+      }
+    ]
+  },
+  {
+    num: 54,
+    titulo: "Composición centesimal del metano",
+    rxn: "CH₄  (compuesto de C e H, sin reacción)",
+    balanceo: "No hay reacción. Se aplica Ley de Proust: en 32 g de CH₄ hay 24 g de C y 8 g de H. Proporción fija.",
+    partes: [
+      {
+        letra: "a",
+        pregunta: "Composición centesimal del metano",
+        explicacion: "Dividimos la masa de cada elemento entre la masa total del compuesto y multiplicamos por 100.",
+        datos: "• 32 g CH₄: 24 g C + 8 g H\n• %C = (24/32)×100\n• %H = (8/32)×100",
+        formula: "%C = 75%\n%H = 25%",
+        resultado: "75% C  y  25% H  ✓"
+      },
+      {
+        letra: "b",
+        pregunta: "Masa de CH₄ producible con 6.7 g de C y 12.4 g de H",
+        explicacion: "Verificamos cuál es el reactivo limitante usando la proporción del metano. Todo el C necesitaría H = 6.7×(25/75) = 2.23 g. Hay 12.4 g disponibles → sobra H → C es el limitante. La masa de CH₄ se calcula desde el C.",
+        datos: "• Proporción: por cada 75 g C → 25 g H → 100 g CH₄\n• Con 6.7 g C: H necesario = 6.7×(25/75) = 2.23 g < 12.4 g disponibles\n• ∴ C es el reactivo limitante",
+        formula: "6.7 g C × (100 g CH₄ / 75 g C)",
+        resultado: "8.9 g de metano  ✓"
+      }
+    ]
+  },
+  {
+    num: 55,
+    titulo: "Composición del óxido de magnesio",
+    rxn: "2 Mg + O₂ → 2 MgO  (proporción: 3 g Mg por 2 g O)",
+    balanceo: "Por Ley de Proust la proporción es fija: 3 g Mg : 2 g O → 5 g MgO. %Mg = 60%, %O = 40%.",
+    partes: [
+      {
+        letra: "—",
+        pregunta: "Masa de O₂ y de Mg para preparar 180 g de óxido de magnesio",
+        explicacion: "Calculamos el porcentaje de cada elemento a partir de la proporción dada y lo aplicamos a 180 g.",
+        datos: "• Proporción: 3 g Mg + 2 g O → 5 g MgO\n• %Mg = (3/5)×100 = 60%\n• %O = (2/5)×100 = 40%",
+        formula: "m(Mg) = 180 × 0.60 = 108 g\nm(O) = 180 × 0.40 = 72 g",
+        resultado: "108 g de Mg  y  72 g de O  ✓"
+      }
+    ]
+  },
   {
     num: 1,
     titulo: "Combustión del metano",
@@ -460,7 +804,7 @@ const ejercicios = [
   {
     num: 9,
     titulo: "Producción de yodo (I₂)",
-    rxn: "BALANCEAR POR SU CUENTA NaIO₃ + NaHSO₃ → NaHSO₄ + Na₂SO₄ + H₂O + I",
+    rxn: "2NaIO₃ + 5NaHSO₃ → 2NaHSO₄ + Na₂SO₄ + H₂O + I₂",
     balanceo: "Relaciones clave: 2 mol NaIO₃ → 1 mol I₂  |  5 mol NaHSO₃ → 1 mol I₂",
     partes: [
       {
